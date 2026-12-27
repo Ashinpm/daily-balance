@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="amoled" data-accent="teal" data-ambient="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Daily Balance</title>
+    <meta
+      name="description"
+      content="Calm, private, offline-first daily life balance tracker and coach."
+    />
+    <meta name="theme-color" content="#000000" id="theme-color-meta" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Daily Balance" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('daily-balance:theme');
+          var theme = savedTheme === 'light' || savedTheme === 'amoled' ? savedTheme : 'amoled';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#F7F8FA' : '#000000');
+          }
+          var savedAccent = localStorage.getItem('daily-balance:accent');
+          var validAccents = ['teal', 'indigo', 'violet', 'coral', 'emerald', 'amber'];
+          var accent = validAccents.indexOf(savedAccent) !== -1 ? savedAccent : 'teal';
+          document.documentElement.setAttribute('data-accent', accent);
+          var savedAmbient = localStorage.getItem('daily-balance:ambient');
+          document.documentElement.setAttribute('data-ambient', savedAmbient === 'off' ? 'off' : 'on');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'amoled');
+          document.documentElement.setAttribute('data-accent', 'teal');
+          document.documentElement.setAttribute('data-ambient', 'on');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
